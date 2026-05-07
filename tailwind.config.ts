@@ -11,7 +11,29 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        cream: "var(--cream)",
+        blush: "var(--blush)",
+        rose: "var(--rose)",
+        deep: "var(--deep)",
+        gold: "var(--gold)",
+        lilac: "var(--lilac)",
+        ink: "var(--ink)",
+        muted: "var(--muted)",
+        sand: "var(--sand)",
       },
+      keyframes: {
+        shimmer: {
+          "100%": { transform: "translateX(100%)" }
+        }
+      },
+      animation: {
+        shimmer: "shimmer 1.5s infinite",
+        "spin-slow": "spin 8s linear infinite",
+      },
+      fontFamily: {
+        display: ['var(--font-playfair)', 'serif'],
+        mono: ['var(--font-dm-mono)', 'monospace'],
+      }
     },
   },
   plugins: [],
