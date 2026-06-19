@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import dynamic from 'next/dynamic';
 import { useState, FormEvent } from 'react';
+import { SITE_URL } from '@/lib/site';
 
 const RetroComputer3D = dynamic(() => import('./ArcadeModel3D'), { ssr: false });
 
@@ -17,6 +18,9 @@ const LinkedinIcon = () => (
 );
 const InstagramIcon = () => (
   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+);
+const WebsiteIcon = () => (
+  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
 );
 
 // ─── Terminal Form ─────────────────────────────────────────────────────────────
@@ -37,6 +41,10 @@ function TerminalForm({ onTransmit }: { onTransmit: () => void }) {
   const [error, setError] = useState(false);
   const [emailError, setEmailError] = useState(false);
   const [visibleLines, setVisibleLines] = useState<number>(0);
+
+  const terminalColor = '#a78bfa'; // violet-400 matching our accent
+  const terminalBorder = '#27272a';
+  const terminalBg = '#0c0c0f';
 
   const playClickSound = () => {
     try {
@@ -103,28 +111,28 @@ function TerminalForm({ onTransmit }: { onTransmit: () => void }) {
 
   return (
     <div
-      className="w-full rounded-sm font-mono text-sm"
-      style={{ background: '#0D0A0B', border: '1px solid #1a3a2a' }}
+      className="w-full rounded-xl font-mono text-sm overflow-hidden"
+      style={{ background: terminalBg, border: `1px solid ${terminalBorder}` }}
     >
       {/* Terminal header bar */}
       <div
         className="flex items-center gap-2 px-4 py-3 border-b"
-        style={{ borderColor: '#1a3a2a', background: '#0a0a0a' }}
+        style={{ borderColor: terminalBorder, background: '#111114' }}
       >
         <span className="w-3 h-3 rounded-full bg-[#FF5F57]" />
         <span className="w-3 h-3 rounded-full bg-[#FEBC2E]" />
         <span className="w-3 h-3 rounded-full bg-[#28C840]" />
-        <span className="ml-3 text-[0.6rem] tracking-widest uppercase" style={{ color: '#4ADE80', opacity: 0.7 }}>
+        <span className="ml-3 text-[0.6rem] tracking-widest uppercase" style={{ color: terminalColor, opacity: 0.7 }}>
           TERMINAL_v1.0 — incoming transmission
         </span>
       </div>
 
       <div className="p-5 md:p-7 space-y-5">
         {/* Blinking cursor line */}
-        <div className="flex items-center gap-2" style={{ color: '#4ADE80' }}>
+        <div className="flex items-center gap-2" style={{ color: terminalColor }}>
           <span className="opacity-60">&gt;</span>
           <span>establishing connection...</span>
-          <span className="cursor-blink inline-block w-[0.55em] h-[1em] align-middle" style={{ background: '#4ADE80' }} />
+          <span className="cursor-blink inline-block w-[0.55em] h-[1em] align-middle" style={{ background: terminalColor }} />
         </div>
 
         {!submitted ? (
@@ -136,13 +144,13 @@ function TerminalForm({ onTransmit }: { onTransmit: () => void }) {
             className="space-y-5"
           >
             {/* TO field — static */}
-            <div className="flex gap-3 items-center" style={{ color: '#4ADE80' }}>
+            <div className="flex gap-3 items-center" style={{ color: terminalColor }}>
               <span className="opacity-50 shrink-0">&gt; TO:</span>
               <span className="opacity-80">kaleliruveyda@gmail.com</span>
             </div>
 
             {/* NAME field */}
-            <div className="flex gap-3 items-start" style={{ color: '#4ADE80' }}>
+            <div className="flex gap-3 items-start" style={{ color: terminalColor }}>
               <span className="opacity-50 shrink-0 pt-[2px]">&gt; NAME:</span>
               <input
                 type="text"
@@ -151,13 +159,13 @@ function TerminalForm({ onTransmit }: { onTransmit: () => void }) {
                 onKeyDown={playClickSound}
                 placeholder="Your name"
                 required
-                className="flex-1 bg-transparent outline-none placeholder-[#4ADE80]/30 caret-[#4ADE80]"
-                style={{ color: '#4ADE80', fontFamily: 'inherit' }}
+                className="flex-1 bg-transparent outline-none caret-[var(--accent-light)]"
+                style={{ color: terminalColor, fontFamily: 'inherit', ['--tw-placeholder-opacity' as string]: '0.3' }}
               />
             </div>
 
             {/* EMAIL field */}
-            <div className="flex gap-3 items-start" style={{ color: '#4ADE80' }}>
+            <div className="flex gap-3 items-start" style={{ color: terminalColor }}>
               <span className="opacity-50 shrink-0 pt-[2px]">&gt; EMAIL:</span>
               <input
                 type="email"
@@ -166,13 +174,13 @@ function TerminalForm({ onTransmit }: { onTransmit: () => void }) {
                 onKeyDown={playClickSound}
                 placeholder="your@email.com"
                 required
-                className="flex-1 bg-transparent outline-none placeholder-[#4ADE80]/30 caret-[#4ADE80]"
-                style={{ color: '#4ADE80', fontFamily: 'inherit' }}
+                className="flex-1 bg-transparent outline-none caret-[var(--accent-light)]"
+                style={{ color: terminalColor, fontFamily: 'inherit' }}
               />
             </div>
 
             {/* SUBJECT field */}
-            <div className="flex gap-3 items-start" style={{ color: '#4ADE80' }}>
+            <div className="flex gap-3 items-start" style={{ color: terminalColor }}>
               <span className="opacity-50 shrink-0 pt-[2px]">&gt; SUBJECT:</span>
               <input
                 type="text"
@@ -181,13 +189,13 @@ function TerminalForm({ onTransmit }: { onTransmit: () => void }) {
                 onKeyDown={playClickSound}
                 placeholder="Re: Internship opportunity"
                 required
-                className="flex-1 bg-transparent outline-none placeholder-[#4ADE80]/30 caret-[#4ADE80]"
-                style={{ color: '#4ADE80', fontFamily: 'inherit' }}
+                className="flex-1 bg-transparent outline-none caret-[var(--accent-light)]"
+                style={{ color: terminalColor, fontFamily: 'inherit' }}
               />
             </div>
 
             {/* MESSAGE field */}
-            <div className="flex gap-3 items-start" style={{ color: '#4ADE80' }}>
+            <div className="flex gap-3 items-start" style={{ color: terminalColor }}>
               <span className="opacity-50 shrink-0 pt-[2px]">&gt; MESSAGE:</span>
               <textarea
                 value={message}
@@ -196,8 +204,8 @@ function TerminalForm({ onTransmit }: { onTransmit: () => void }) {
                 placeholder="Type your transmission here..."
                 rows={5}
                 required
-                className="flex-1 bg-transparent outline-none resize-none placeholder-[#4ADE80]/30 caret-[#4ADE80]"
-                style={{ color: '#4ADE80', fontFamily: 'inherit' }}
+                className="flex-1 bg-transparent outline-none resize-none caret-[var(--accent-light)]"
+                style={{ color: terminalColor, fontFamily: 'inherit' }}
               />
             </div>
 
@@ -217,23 +225,25 @@ function TerminalForm({ onTransmit }: { onTransmit: () => void }) {
             <button
               type="submit"
               disabled={isSending}
-              className="w-full py-3 text-[0.65rem] tracking-widest uppercase transition-all duration-300 group disabled:opacity-50"
+              className="w-full py-3 text-[0.65rem] tracking-widest uppercase transition-all duration-300 rounded-lg disabled:opacity-50"
               style={{
-                background: '#0D0A0B',
-                border: '1px solid #4ADE80',
-                color: '#4ADE80',
+                background: 'transparent',
+                border: `1px solid ${terminalColor}`,
+                color: terminalColor,
                 fontFamily: 'inherit',
               }}
               onMouseEnter={(e) => {
                 if (!isSending) {
-                  (e.currentTarget as HTMLButtonElement).style.background = '#4ADE80';
-                  (e.currentTarget as HTMLButtonElement).style.color = '#0D0A0B';
+                  (e.currentTarget as HTMLButtonElement).style.background = `linear-gradient(135deg, var(--accent), var(--accent-warm))`;
+                  (e.currentTarget as HTMLButtonElement).style.color = '#ffffff';
+                  (e.currentTarget as HTMLButtonElement).style.borderColor = 'transparent';
                 }
               }}
               onMouseLeave={(e) => {
                 if (!isSending) {
-                  (e.currentTarget as HTMLButtonElement).style.background = '#0D0A0B';
-                  (e.currentTarget as HTMLButtonElement).style.color = '#4ADE80';
+                  (e.currentTarget as HTMLButtonElement).style.background = 'transparent';
+                  (e.currentTarget as HTMLButtonElement).style.color = terminalColor;
+                  (e.currentTarget as HTMLButtonElement).style.borderColor = terminalColor;
                 }
               }}
             >
@@ -242,7 +252,7 @@ function TerminalForm({ onTransmit }: { onTransmit: () => void }) {
                   &gt; TRANSMITTING...<span className="cursor-blink">█</span>
                 </>
               ) : (
-                '&gt; TRANSMIT MESSAGE_'
+                '> TRANSMIT MESSAGE_'
               )}
             </button>
           </motion.form>
@@ -252,7 +262,7 @@ function TerminalForm({ onTransmit }: { onTransmit: () => void }) {
               <p
                 key={i}
                 className="terminal-line-in"
-                style={{ color: '#4ADE80', animationDelay: `${i * 0.05}s` }}
+                style={{ color: terminalColor, animationDelay: `${i * 0.05}s` }}
               >
                 {line}
               </p>
@@ -272,10 +282,10 @@ function SocialLink({ href, icon, label }: { href: string; icon: React.ReactNode
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center gap-3 px-8 py-4 border border-sand rounded-full font-mono text-[0.6rem] uppercase tracking-widest text-ink transition-all duration-300 hover:border-rose hover:-translate-y-1 hover:shadow-lg hover:shadow-rose/5"
+      className="flex items-center gap-3 px-8 py-4 border border-[#27272a] rounded-full font-mono text-[0.6rem] uppercase tracking-widest text-[#fafafa] transition-all duration-300 hover:border-[var(--accent)] hover:-translate-y-1 hover:shadow-lg"
       style={{ background: 'transparent' }}
     >
-      <span className="text-rose">{icon}</span>
+      <span style={{ color: 'var(--accent-light)' }}>{icon}</span>
       <span>{label}</span>
     </a>
   );
@@ -289,11 +299,11 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative min-h-screen flex flex-col justify-center py-24 px-6 md:px-12 bg-cream overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center py-24 px-6 md:px-12 bg-[#09090b] overflow-hidden"
     >
       {/* Background watermark */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-        <span className="font-display italic text-[35vw] leading-none text-white/[0.03] select-none">
+        <span className="font-display italic text-[35vw] leading-none text-white/[0.02] select-none">
           hello
         </span>
       </div>
@@ -308,13 +318,13 @@ export default function Contact() {
           transition={{ duration: 0.7, ease: 'easeOut' }}
           className="mb-16"
         >
-          <p className="font-mono text-[0.7rem] text-rose tracking-widest uppercase mb-4">
+          <p className="font-mono text-[0.7rem] tracking-widest uppercase mb-4" style={{ color: 'var(--accent-light)' }}>
             — Contact
           </p>
-          <h2 className="font-display text-5xl md:text-7xl text-ink leading-tight mb-4">
-            Get in <em className="italic">touch</em>
+          <h2 className="font-display text-5xl md:text-7xl text-[#fafafa] leading-tight mb-4">
+            Get in <em className="italic gradient-text">touch</em>
           </h2>
-          <p className="font-mono text-sm text-muted max-w-md">
+          <p className="font-mono text-sm text-[#71717a] max-w-md">
             Open to internships, collaborations, and good conversations.
           </p>
         </motion.div>
@@ -356,12 +366,13 @@ export default function Contact() {
         >
           <a
             href="mailto:kaleliruveyda@gmail.com"
-            className="font-display italic text-2xl md:text-4xl text-rose border-b border-rose pb-1 hover:opacity-70 transition-opacity"
+            className="font-display italic text-2xl md:text-4xl gradient-text pb-1 hover:opacity-70 transition-opacity border-b border-[var(--accent)]"
           >
             kaleliruveyda@gmail.com
           </a>
 
           <div className="flex flex-wrap justify-center gap-4">
+            <SocialLink href={SITE_URL} icon={<WebsiteIcon />} label="Portfolio" />
             <SocialLink href="https://www.linkedin.com/in/ruveyda-kaleli/" icon={<LinkedinIcon />} label="LinkedIn" />
             <SocialLink href="https://instagram.com/zeynepkaleliiiii" icon={<InstagramIcon />} label="Instagram" />
             <SocialLink href="https://github.com/rubykaleli" icon={<GithubIcon />} label="GitHub" />

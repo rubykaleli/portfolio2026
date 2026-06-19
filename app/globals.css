@@ -3,21 +3,29 @@
 @tailwind utilities;
 
 :root {
-  /* Brand accent colors — unchanged */
-  --blush: #EDCDD6;
-  --rose: #C4546E;
-  --deep: #9B2A5A;
-  --gold: #C9A96E;
-  --lilac: #BDB0CC;
+  /* ── Midnight Aurora Palette ─────────────────────────── */
+  
+  /* Gradient accent stops */
+  --accent:      #8b5cf6;   /* violet-500 — primary interactive */
+  --accent-light:#a78bfa;   /* violet-400 — highlights */
+  --accent-warm: #ec4899;   /* pink-500  — secondary gradient stop */
+  --accent-hot:  #f43f5e;   /* rose-500  — tertiary / CTA warmth */
 
-  /* Dark theme surfaces */
-  --cream: #0E0A0C;      /* was the page background, now near-black */
-  --sand: #221619;       /* was border color, now deep dark rose */
-  --ink: #F0E8E4;        /* was dark text, now light cream */
-  --muted: #8A7070;      /* stays muted grey-rose */
+  /* Legacy aliases so existing class-names still resolve */
+  --blush: #c4b5fd;         /* soft violet for subtle fills */
+  --rose:  #a78bfa;         /* primary accent (now violet-400) */
+  --deep:  #8b5cf6;         /* interactive accent (violet-500) */
+  --gold:  #f59e0b;         /* warm amber accent for contrast */
+  --lilac: #c4b5fd;         /* violet-300 for softer touches */
 
-  --background: #0E0A0C;
-  --foreground: #F0E8E4;
+  /* Surfaces */
+  --cream:      #09090b;    /* zinc-950 — page background */
+  --sand:       #27272a;    /* zinc-800 — borders */
+  --ink:        #fafafa;    /* zinc-50  — primary text */
+  --muted:      #a1a1aa;    /* zinc-400 — secondary text */
+
+  --background: #09090b;
+  --foreground: #fafafa;
 }
 
 body {
@@ -27,13 +35,47 @@ body {
 }
 
 ::selection {
-  background: var(--rose);
-  color: var(--ink);
+  background: var(--accent);
+  color: #ffffff;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Gradient text utility */
+  .gradient-text {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-warm) 50%, var(--accent-hot) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gradient border glow */
+  .glow-border {
+    position: relative;
+  }
+  .glow-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-warm), var(--accent-hot));
+    -webkit-mask: 
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask: 
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .glow-border:hover::before {
+    opacity: 1;
   }
 }
 
@@ -53,4 +95,15 @@ body {
 
 .terminal-line-in {
   animation: terminal-line-in 0.3s ease-out forwards;
+}
+
+/* Subtle animated gradient blob for hero background */
+@keyframes aurora {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-15px, 15px) scale(0.95); }
+}
+
+.aurora-blob {
+  animation: aurora 8s ease-in-out infinite;
 }

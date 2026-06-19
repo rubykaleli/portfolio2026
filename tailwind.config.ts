@@ -20,6 +20,10 @@ const config: Config = {
         ink: "var(--ink)",
         muted: "var(--muted)",
         sand: "var(--sand)",
+        accent: "var(--accent)",
+        "accent-light": "var(--accent-light)",
+        "accent-warm": "var(--accent-warm)",
+        "accent-hot": "var(--accent-hot)",
       },
       keyframes: {
         shimmer: {
