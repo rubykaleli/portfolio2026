@@ -146,7 +146,7 @@ function TerminalForm({ onTransmit }: { onTransmit: () => void }) {
             {/* TO field — static */}
             <div className="flex gap-3 items-center" style={{ color: terminalColor }}>
               <span className="opacity-50 shrink-0">&gt; TO:</span>
-              <span className="opacity-80">kaleliruveyda@gmail.com</span>
+              <span className="opacity-80">zeynepkaleli88@gmail.com</span>
             </div>
 
             {/* NAME field */}
@@ -365,10 +365,10 @@ export default function Contact() {
           className="flex flex-col items-center gap-8"
         >
           <a
-            href="mailto:kaleliruveyda@gmail.com"
+            href="mailto:zeynepkaleli88@gmail.com"
             className="font-display italic text-2xl md:text-4xl gradient-text pb-1 hover:opacity-70 transition-opacity border-b border-[var(--accent)]"
           >
-            kaleliruveyda@gmail.com
+            zeynepkaleli88@gmail.com
           </a>
 
           <div className="flex flex-wrap justify-center gap-4">
