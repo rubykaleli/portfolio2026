@@ -18,13 +18,13 @@ const dmMono = DM_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Zeynep Ruveyda Kaleli | Portfolio",
-  description: "Personal portfolio of Zeynep Ruveyda Kaleli - Software Engineer & Designer",
+  title: "Zeynep Kaleli | Portfolio",
+  description: "Personal portfolio of Zeynep Kaleli - Software Engineer & Designer",
   openGraph: {
-    title: "Zeynep Ruveyda Kaleli | Portfolio",
-    description: "Personal portfolio of Zeynep Ruveyda Kaleli - Software Engineer & Designer",
+    title: "Zeynep Kaleli | Portfolio",
+    description: "Personal portfolio of Zeynep Kaleli - Software Engineer & Designer",
     url: SITE_URL,
-    siteName: "Zeynep Ruveyda Kaleli Portfolio",
+    siteName: "Zeynep Kaleli Portfolio",
     type: "website",
   },
   alternates: {
