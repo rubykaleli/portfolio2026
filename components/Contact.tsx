@@ -373,7 +373,7 @@ export default function Contact() {
 
           <div className="flex flex-wrap justify-center gap-4">
             <SocialLink href={SITE_URL} icon={<WebsiteIcon />} label="Portfolio" />
-            <SocialLink href="https://www.linkedin.com/in/ruveyda-kaleli/" icon={<LinkedinIcon />} label="LinkedIn" />
+            <SocialLink href="https://www.linkedin.com/in/zeynepkaleli/" icon={<LinkedinIcon />} label="LinkedIn" />
             <SocialLink href="https://instagram.com/zeynepkaleliiiii" icon={<InstagramIcon />} label="Instagram" />
             <SocialLink href="https://github.com/rubykaleli" icon={<GithubIcon />} label="GitHub" />
           </div>
