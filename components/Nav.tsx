@@ -32,7 +32,7 @@ export default function Nav() {
       <div className="w-full px-6 md:px-12 flex justify-between items-center">
         {/* Logo */}
         <a href="#" className="font-display text-2xl tracking-tighter italic gradient-text">
-          ZRK
+          ZK
         </a>
         
         {/* Right side container */}
