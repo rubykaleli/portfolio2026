@@ -37,9 +37,10 @@ export default function Projects() {
               title="Fragry — Perfume Social Media Platform"
               description="A perfume social media platform where you can explore fragrances by notes, follow other users, and save discoveries to your personal boards. Built with obsessive attention to the sensory aesthetic of perfumery."
               tech={["React Native", "Go", "Kubernetes", "PostgreSQL"]}
-              status="Live"
+              status="Shipped"
               isFeatured={true}
-              href="https://apps.apple.com/ca/app/fragry/id6771885648"
+              href="https://fragry.com"
+              linkLabel="Website"
             />
           </motion.div>
           
