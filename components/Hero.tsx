@@ -47,7 +47,7 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.3 }}
             className="font-display italic text-7xl md:text-9xl leading-[0.9] flex flex-col tracking-tight"
           >
-            <span className="gradient-text">Ruveyda</span>
+            <span className="gradient-text">Zeynep</span>
             <span className="text-transparent" style={{ WebkitTextStroke: '2px var(--accent)' }}>Kaleli</span>
           </motion.h1>
 
